@@ -5,7 +5,7 @@ async function a(){
 
 	const headers = {
   		"accept": "application/json",
-  		"x-windy-api-key": "4tpguJklGSjb3f0nVny1wwR9bqHquToz",
+  		"x-windy-api-key": process.env.WINDY_API_KEY,
 	};
 
 	const response = await fetch(url, {

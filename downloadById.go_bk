@@ -55,7 +55,7 @@ func downloadImage(webcamid string) {
 	}
 
 	req.Header.Set("accept", "application/json")
-	req.Header.Set("x-windy-api-key", "4tpguJklGSjb3f0nVny1wwR9bqHquToz")
+	req.Header.Set("x-windy-api-key", os.Getenv("WINDY_API_KEY"))
 
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
@@ -109,7 +109,7 @@ func saveImageToLocal(downloadUrl string, webcamid string) {
 
 	// ヘッダーを追加
 	req.Header.Add("Accept", "application/json")
-	req.Header.Add("x-windy-api-key", "4tpguJklGSjb3f0nVny1wwR9bqHquToz")
+	req.Header.Add("x-windy-api-key", os.Getenv("WINDY_API_KEY"))
 
 	res, err := http.DefaultClient.Do(req)
 	if err != nil {

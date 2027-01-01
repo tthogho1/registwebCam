@@ -33,12 +33,12 @@ cd server && python -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. 
 
 ## Configuration (`.env` in the repo root)
 
-- Go: `WINDY_API_KEY`, `WEBCAM_DB`, `WEBCAM_COLLECTION`, `S3_BUCKET_NAME`, `S3_BUCKET_REGION`, `PROFILE` (AWS shared-config profile)
+- Go: `MONGODB_URI`, `WINDY_API_KEY`, `WEBCAM_DB`, `WEBCAM_COLLECTION`, `S3_BUCKET_NAME`, `S3_BUCKET_REGION`, `PROFILE` (AWS shared-config profile)
 - Python scripts in `test/`: `MONGODB_URI`, `FILE_SERVER` (base URL for images), `HASURA_ADMINE_SECRET` (spelled this way in the code)
 
 `.env` is ignored by git; `.env.example` is the committed template.
 
-The Go program does not read `MONGODB_URI`: its connection string is the hardcoded `mongouri` in `main.go`. The log path is also hardcoded, to a Windows path (`c:\temp\logrus.log`).
+The crawler exits at startup if a required setting is missing. Never hardcode secrets: the GitHub repo is public. The log path is hardcoded, to a Windows path (`c:\temp\logrus.log`).
 
 ## Architecture
 

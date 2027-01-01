@@ -58,6 +58,11 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+	for _, name := range []string{"MONGODB_URI", "WINDY_API_KEY", "WEBCAM_DB", "WEBCAM_COLLECTION", "S3_BUCKET_NAME"} {
+		if os.Getenv(name) == "" {
+			logger.Fatalf("%s is not set in .env", name)
+		}
+	}
 	WINDY_API_KEY = os.Getenv("WINDY_API_KEY")
 
 	// ファイル出力
@@ -75,7 +80,7 @@ func main() {
 	}
 	defer conn.Close()
 
-	mongoClient, err := connectMongo(context.Background(), mongouri)
+	mongoClient, err := connectMongo(context.Background(), os.Getenv("MONGODB_URI"))
 	if err != nil {
 		logger.Fatal(err)
 	}
@@ -106,10 +111,6 @@ func main() {
 	wg.Wait()
 	logger.Println("All regions finished")
 }
-
-var (
-	mongouri string = "mongodb+srv://webcam:webcam@cluster0.pizmgb2.mongodb.net/?retryWrites=true&w=majority"
-)
 
 func extractRegionCode() []string {
 	url := "https://api.windy.com/webcams/api/v3/regions?lang=en"
