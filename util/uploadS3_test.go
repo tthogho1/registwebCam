@@ -19,6 +19,8 @@ func TestUploadS3(t *testing.T) {
 	imageData := GetImage(imgUrl)
 
 	println("test TestUploadS3 start")
-	UploadS3(imageData, "test.png")
+	if err := UploadS3(imageData, "test.png"); err != nil {
+		t.Fatal(err)
+	}
 	println("test TestUploadS3 end")
 }

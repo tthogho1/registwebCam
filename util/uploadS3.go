@@ -10,7 +10,7 @@ import (
 	"github.com/aws/aws-sdk-go/service/s3/s3manager"
 )
 
-func UploadS3(uploadfile []byte, filename string) {
+func UploadS3(uploadfile []byte, filename string) error {
 
 	var S3_BUCKET_NAME = os.Getenv("S3_BUCKET_NAME") //"bucket4image"
 	var S3_BUCKET_REGION = os.Getenv("S3_BUCKET_REGION")
@@ -27,8 +27,7 @@ func UploadS3(uploadfile []byte, filename string) {
 		Profile: PROFILE,
 	})
 	if err != nil {
-		fmt.Println(err)
-		return
+		return err
 	}
 	//
 	uploader := s3manager.NewUploader(sess)
@@ -39,9 +38,9 @@ func UploadS3(uploadfile []byte, filename string) {
 	})
 
 	if err != nil {
-		fmt.Println(err)
-		return
+		return err
 	}
 
 	fmt.Println(result)
+	return nil
 }
