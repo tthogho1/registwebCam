@@ -1,0 +1,15 @@
+# Embedding server (server/)
+grpcio>=1.63.2
+grpcio-tools>=1.63.2
+protobuf>=5.26.1
+torch
+# v5 changed the return type of get_image_features, which the server relies on
+transformers>=4.40,<5
+pillow
+numpy
+
+# Scripts in test/
+pymongo
+python-dotenv
+boto3
+requests
